@@ -85,12 +85,13 @@ def mix(a, b, t): return tuple(x + (y - x) * t for x, y in zip(a, b))
 def render(path, spp=8): S = bpy.context.scene; S.cycles.samples = spp; S.render.resolution_percentage = int(os.environ.get("FILM_SCALE", 80)); S.render.image_settings.file_format = "JPEG"; S.render.image_settings.quality = 94; S.render.filepath = str(path); bpy.ops.render.render(write_still=True)
 import os
 def main(shots, seconds=4.5, fps=10):
-    """a shot is a function that builds its scene and returns update(t), t from 0 to 1"""
+    """a shot is a function that builds its scene and returns update(t), t from 0 to 1.
+    FILM_FINE=1 renders the frames in between as well: for shots in which things move too fast to be interpolated"""
     if sys.argv[1] == "--still":
         out = pathlib.Path(sys.argv[2]); out.mkdir(parents=True, exist_ok=True); want = sys.argv[4:] or list(shots)
         for k in want: M.clear(); MESH.clear(); shots[k]()(float(sys.argv[3]) if len(sys.argv) > 3 else .6); render(out / f"{k}.jpg", 8)
         return
-    k, out = sys.argv[1], pathlib.Path(sys.argv[2]); n = int(seconds * fps); a, b, st = (int(v) for v in (sys.argv[3:6] or (0, n, 1))); out.mkdir(parents=True, exist_ok=True); up = shots[k]()
+    k, out = sys.argv[1], pathlib.Path(sys.argv[2]); n = int(seconds * fps); n = 2 * n - 1 if os.environ.get("FILM_FINE") else n; a, b, st = (int(v) for v in (sys.argv[3:6] or (0, n, 1))); out.mkdir(parents=True, exist_ok=True); up = shots[k]()
     for i in range(a, min(b, n), st):
         f = out / f"{i:04d}.jpg"
         if not f.exists(): up(i / (n - 1)); render(f, 8)

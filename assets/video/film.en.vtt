@@ -1,0 +1,160 @@
+WEBVTT
+
+00:00:01.300 --> 00:00:04.230
+You've trained a model. It works, in your notebook.
+
+00:00:04.400 --> 00:00:08.590
+Now it has to run on a phone, or a camera, or a server with no Python on it.
+
+00:00:09.010 --> 00:00:13.607
+I took one tiny network that reads handwritten digits, and ran it in nine
+
+00:00:13.607 --> 00:00:16.000
+different ways, on the same processor.
+
+00:00:16.520 --> 00:00:17.843
+The results surprised me.
+
+00:00:19.443 --> 00:00:24.460
+Here's the network. One convolution, a batch norm, a pooling layer, and one
+
+00:00:24.460 --> 00:00:28.273
+matrix. Two thousand seven hundred and forty-six numbers.
+
+00:00:28.703 --> 00:00:31.293
+It gets ninety-nine percent of the test digits right.
+
+00:00:31.703 --> 00:00:36.983
+In plain PyTorch, one digit takes fifty-two microseconds. Most of that isn't
+
+00:00:36.983 --> 00:00:40.040
+math. It's Python, deciding what to do next.
+
+00:00:41.640 --> 00:00:44.290
+Exporting is like taking a lift down through the building.
+
+00:00:44.600 --> 00:00:49.491
+On the top floor is your Python. One floor down, a graph, with every step
+
+00:00:49.491 --> 00:00:54.649
+written out. Then smaller and simpler operations. And at the bottom, loops of
+
+00:00:54.649 --> 00:00:55.520
+machine code.
+
+00:00:55.920 --> 00:01:00.083
+On each floor you lose some freedom, and the compiler learns something it can
+
+00:01:00.083 --> 00:01:00.300
+use.
+
+00:01:01.900 --> 00:01:03.040
+Here's a nice example.
+
+00:01:03.410 --> 00:01:07.360
+Batch norm only multiplies and adds. So does the convolution before it.
+
+00:01:07.740 --> 00:01:11.780
+So you can fold one into the other, and a whole layer is gone. The answer
+
+00:01:11.780 --> 00:01:12.610
+doesn't change.
+
+00:01:13.000 --> 00:01:18.134
+ONNX Runtime then folds in the activation as well. Six layers became four steps.
+
+00:01:19.734 --> 00:01:21.404
+So, who's fastest?
+
+00:01:21.684 --> 00:01:26.495
+ONNX Runtime needs thirteen microseconds. Four times faster than PyTorch, with
+
+00:01:26.495 --> 00:01:27.544
+the same answers.
+
+00:01:28.024 --> 00:01:31.844
+And then there's LiteRT, which was made for phones. Four point three.
+
+00:01:32.504 --> 00:01:36.843
+But look at this one. ExecuTorch, with a library that's built for speed, takes
+
+00:01:36.843 --> 00:01:41.294
+ninety. On a network this small, handing over the work costs more than doing it.
+
+00:01:41.754 --> 00:01:46.410
+There is no fastest runtime. There's only the fastest one for your model, on
+
+00:01:46.410 --> 00:01:47.145
+your device.
+
+00:01:48.745 --> 00:01:52.625
+On a small chip, speed isn't even the problem. Memory is.
+
+00:01:52.955 --> 00:01:56.235
+This network makes twenty-five kilobytes of intermediate results.
+
+00:01:56.645 --> 00:02:00.734
+But they don't all live at the same time. As soon as one is used up, the next
+
+00:02:00.734 --> 00:02:01.955
+one can take its place.
+
+00:02:02.285 --> 00:02:04.603
+Planned well, it all fits into fourteen.
+
+00:02:06.203 --> 00:02:09.713
+Everybody knows that eight-bit numbers are faster. So I tried it.
+
+00:02:10.123 --> 00:02:11.553
+The file got a third smaller.
+
+00:02:11.923 --> 00:02:15.343
+And the model got slower. From thirteen microseconds to twenty-one.
+
+00:02:15.653 --> 00:02:20.197
+Turning numbers into eight bits and back costs time, and here there's not enough
+
+00:02:20.197 --> 00:02:24.627
+math to win it back. On a large model, it's the other way around. So, measure.
+
+00:02:26.227 --> 00:02:29.167
+Now for the most important part. Is it still the same model?
+
+00:02:29.437 --> 00:02:33.824
+Compare the numbers, then the layers, and then the decisions. All three hundred
+
+00:02:33.824 --> 00:02:36.267
+and sixty test digits. None of them changed.
+
+00:02:36.777 --> 00:02:40.117
+But then the app sends in white on black instead of black on white.
+
+00:02:40.607 --> 00:02:44.770
+Accuracy, zero. The model is perfect. The picture was wrong.
+
+00:02:46.370 --> 00:02:47.960
+So here's what I took away from it.
+
+00:02:48.060 --> 00:02:51.380
+One. Export early, so that you find out what doesn't work.
+
+00:02:51.620 --> 00:02:54.060
+Two. Measure on the device you'll really use.
+
+00:02:54.390 --> 00:02:58.185
+Three. Test with the pictures your app really sends.
+
+00:02:59.785 --> 00:03:06.284
+In the guide you can stop at every floor and read the real listings. PyTorch,
+
+00:03:06.284 --> 00:03:10.335
+ONNX, TensorRT, ExecuTorch, Core AI, and LiteRT.
+
+00:03:10.615 --> 00:03:14.551
+And there's a chapter on what to do when export fails. Because the first time,
+
+00:03:14.551 --> 00:03:14.955
+it will.
+
+00:03:15.385 --> 00:03:16.250
+Thanks for watching.

@@ -7,4 +7,3 @@ vendor/
 .bundle/
 __pycache__/
 node_modules/
-tools/film/.cache/

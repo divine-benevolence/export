@@ -1,0 +1,56 @@
+{
+ "title": "One digit, nine ways to run it",
+ "seconds": 200,
+ "scenes": [
+  {
+   "start": 0.0,
+   "h": "Out of the notebook",
+   "text": "You've trained a model. It works, in your notebook. Now it has to run on a phone, or a camera, or a server with no Python on it. I took one tiny network that reads handwritten digits, and ran it in nine different ways, on the same processor. The results surprised me."
+  },
+  {
+   "start": 18.74,
+   "h": "The starting line",
+   "text": "Here's the network. One convolution, a batch norm, a pooling layer, and one matrix. Two thousand seven hundred and forty-six numbers. It gets ninety-nine percent of the test digits right. In plain PyTorch, one digit takes fifty-two microseconds. Most of that isn't math. It's Python, deciding what to do next."
+  },
+  {
+   "start": 40.94,
+   "h": "Going down",
+   "text": "Exporting is like taking a lift down through the building. On the top floor is your Python. One floor down, a graph, with every step written out. Then smaller and simpler operations. And at the bottom, loops of machine code. On each floor you lose some freedom, and the compiler learns something it can use."
+  },
+  {
+   "start": 61.2,
+   "h": "A layer disappears",
+   "text": "Here's a nice example. Batch norm only multiplies and adds. So does the convolution before it. So you can fold one into the other, and a whole layer is gone. The answer doesn't change. ONNX Runtime then folds in the activation as well. Six layers became four steps."
+  },
+  {
+   "start": 79.03,
+   "h": "The race",
+   "text": "So, who's fastest? ONNX Runtime needs thirteen microseconds. Four times faster than PyTorch, with the same answers. And then there's LiteRT, which was made for phones. Four point three. But look at this one. ExecuTorch, with a library that's built for speed, takes ninety. On a network this small, handing over the work costs more than doing it. There is no fastest runtime. There's only the fastest one for your model, on your device."
+  },
+  {
+   "start": 108.05,
+   "h": "Packing the tray",
+   "text": "On a small chip, speed isn't even the problem. Memory is. This network makes twenty-five kilobytes of intermediate results. But they don't all live at the same time. As soon as one is used up, the next one can take its place. Planned well, it all fits into fourteen."
+  },
+  {
+   "start": 125.5,
+   "h": "Eight bits, and slower",
+   "text": "Everybody knows that eight-bit numbers are faster. So I tried it. The file got a third smaller. And the model got slower. From thirteen microseconds to twenty-one. Turning numbers into eight bits and back costs time, and here there's not enough math to win it back. On a large model, it's the other way around. So, measure."
+  },
+  {
+   "start": 145.53,
+   "h": "Is it still right?",
+   "text": "Now for the most important part. Is it still the same model? Compare the numbers, then the layers, and then the decisions. All three hundred and sixty test digits. None of them changed. But then the app sends in white on black instead of black on white. Accuracy, zero. The model is perfect. The picture was wrong."
+  },
+  {
+   "start": 165.67,
+   "h": "Three rules",
+   "text": "So here's what I took away from it. One. Export early, so that you find out what doesn't work. Two. Measure on the device you'll really use. Three. Test with the pictures your app really sends."
+  },
+  {
+   "start": 179.08,
+   "h": "Ground floor",
+   "text": "In the guide you can stop at every floor and read the real listings. PyTorch, ONNX, TensorRT, ExecuTorch, Core AI, and LiteRT. And there's a chapter on what to do when export fails. Because the first time, it will. Thanks for watching."
+  }
+ ]
+}

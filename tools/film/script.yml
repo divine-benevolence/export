@@ -5,6 +5,7 @@ look: { bg: "#0C3A30", ink: "#F2F7F3", dim: "#A6C7BB", acc: "#EDBE47", good: "#8
 scenes:
   - h: Out of the notebook
     shot: devices
+    play: swing
     say: ["You've trained a model. It works, in your notebook.", "Now it has to run on a phone, or a camera, or a server with no Python on it.", "I took one tiny network that reads handwritten digits, and ran it in nine different ways, on the same processor.", "The results surprised me."]
     show: [{ at: 2, title: "One digit, nine ways to run it", s: "All measured on one processor thread" }]
   - h: The starting line
@@ -12,6 +13,7 @@ scenes:
     show: [{ at: 0, code: "def forward(self, x):\n    x = relu(self.bn(self.conv(x)))\n    return self.fc(self.pool(x).flatten(1))" }, { at: 2, big: "52 µs", s: "per digit, in PyTorch" }]
   - h: Going down
     shot: lift
+    play: swing
     say: ["Exporting is like taking a lift down through the building.", "On the top floor is your Python. One floor down, a graph, with every step written out. Then smaller and simpler operations. And at the bottom, loops of machine code.", "On each floor you lose some freedom, and the compiler learns something it can use."]
     show: [{ at: 1, big: "torch.export", s: "is the door to the lift" }]
   - h: A layer disappears
@@ -37,5 +39,6 @@ scenes:
     show: [{ at: 1, list: ["Export early"] }, { at: 2, list: ["Export early", "Measure on the real device"] }, { at: 3, list: ["Export early", "Measure on the real device", "Test with the real input"] }]
   - h: Ground floor
     shot: lift
+    play: swing
     say: ["In the guide you can stop at every floor and read the real listings. PyTorch, ONNX, TensorRT, ExecuTorch, Core AI, and LiteRT.", "And there's a chapter on what to do when export fails. Because the first time, it will.", "Thanks for watching."]
     show: [{ at: 0, title: "Export, the guide", s: "divine-benevolence.github.io/export" }]
