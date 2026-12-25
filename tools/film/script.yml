@@ -1,0 +1,41 @@
+title: One digit, nine ways to run it
+voice: alba
+pace: 0.9
+look: { bg: "#0C3A30", ink: "#F2F7F3", dim: "#A6C7BB", acc: "#EDBE47", good: "#8BE0B0", bad: "#FF9A80", panel: "#12493C", head: "Barlow Condensed", mono: "IBM Plex Mono" }
+scenes:
+  - h: Out of the notebook
+    shot: devices
+    say: ["You've trained a model. It works, in your notebook.", "Now it has to run on a phone, or a camera, or a server with no Python on it.", "I took one tiny network that reads handwritten digits, and ran it in nine different ways, on the same processor.", "The results surprised me."]
+    show: [{ at: 2, title: "One digit, nine ways to run it", s: "All measured on one processor thread" }]
+  - h: The starting line
+    say: ["Here's the network. One convolution, a batch norm, a pooling layer, and one matrix. Two thousand seven hundred and forty-six numbers.", "It gets ninety-nine percent of the test digits right.", "In plain PyTorch, one digit takes fifty-two microseconds. Most of that isn't math. It's Python, deciding what to do next."]
+    show: [{ at: 0, code: "def forward(self, x):\n    x = relu(self.bn(self.conv(x)))\n    return self.fc(self.pool(x).flatten(1))" }, { at: 2, big: "52 µs", s: "per digit, in PyTorch" }]
+  - h: Going down
+    shot: lift
+    say: ["Exporting is like taking a lift down through the building.", "On the top floor is your Python. One floor down, a graph, with every step written out. Then smaller and simpler operations. And at the bottom, loops of machine code.", "On each floor you lose some freedom, and the compiler learns something it can use."]
+    show: [{ at: 1, big: "torch.export", s: "is the door to the lift" }]
+  - h: A layer disappears
+    shot: fuse
+    say: ["Here's a nice example.", "Batch norm only multiplies and adds. So does the convolution before it.", "So you can fold one into the other, and a whole layer is gone. The answer doesn't change.", "ONNX Runtime then folds in the activation as well. Six layers became four steps."]
+    show: [{ at: 2, big: "6 → 4", s: "steps, same answer" }]
+  - h: The race
+    say: ["So, who's fastest?", "ONNX Runtime needs thirteen microseconds. Four times faster than PyTorch, with the same answers.", "And then there's LiteRT, which was made for phones. Four point three.", "But look at this one. ExecuTorch, with a library that's built for speed, takes ninety. On a network this small, handing over the work costs more than doing it.", "There is no fastest runtime. There's only the fastest one for your model, on your device."]
+    show: [{ at: 0, bars: [["PyTorch", 51.8, dim]], max: 95, unit: " µs" }, { at: 1, bars: [["PyTorch", 51.8, dim], ["ONNX Runtime", 13.1, good]], max: 95, unit: " µs" }, { at: 2, bars: [["PyTorch", 51.8, dim], ["ONNX Runtime", 13.1, good], ["LiteRT", 4.3, acc]], max: 95, unit: " µs" }, { at: 3, bars: [["PyTorch", 51.8, dim], ["ONNX Runtime", 13.1, good], ["LiteRT", 4.3, acc], ["OpenVINO", 64.9, dim], ["ExecuTorch, plain", 50.9, dim], ["ExecuTorch, XNNPACK", 90.1, bad]], max: 95, unit: " µs" }]
+  - h: Packing the tray
+    shot: tray
+    say: ["On a small chip, speed isn't even the problem. Memory is.", "This network makes twenty-five kilobytes of intermediate results.", "But they don't all live at the same time. As soon as one is used up, the next one can take its place.", "Planned well, it all fits into fourteen."]
+    show: [{ at: 1, big: "24.9 KB", s: "of results" }, { at: 3, big: "14.3 KB", s: "of memory" }]
+  - h: Eight bits, and slower
+    say: ["Everybody knows that eight-bit numbers are faster. So I tried it.", "The file got a third smaller.", "And the model got slower. From thirteen microseconds to twenty-one.", "Turning numbers into eight bits and back costs time, and here there's not enough math to win it back. On a large model, it's the other way around. So, measure."]
+    show: [{ at: 1, bars: [["Size, 32 bits", 16.4, dim], ["Size, 8 bits", 10.8, good]], max: 22, unit: " KB" }, { at: 2, bars: [["Time, 32 bits", 13.1, dim], ["Time, 8 bits", 20.7, bad]], max: 22, unit: " µs" }]
+  - h: Is it still right?
+    shot: balance
+    say: ["Now for the most important part. Is it still the same model?", "Compare the numbers, then the layers, and then the decisions. All three hundred and sixty test digits. None of them changed.", "But then the app sends in white on black instead of black on white.", "Accuracy, zero. The model is perfect. The picture was wrong."]
+    show: [{ at: 1, big: "0 of 360", s: "decisions changed" }, { at: 3, big: "0%", s: "right, with inverted pictures" }]
+  - h: Three rules
+    say: ["So here's what I took away from it.", "One. Export early, so that you find out what doesn't work.", "Two. Measure on the device you'll really use.", "Three. Test with the pictures your app really sends."]
+    show: [{ at: 1, list: ["Export early"] }, { at: 2, list: ["Export early", "Measure on the real device"] }, { at: 3, list: ["Export early", "Measure on the real device", "Test with the real input"] }]
+  - h: Ground floor
+    shot: lift
+    say: ["In the guide you can stop at every floor and read the real listings. PyTorch, ONNX, TensorRT, ExecuTorch, Core AI, and LiteRT.", "And there's a chapter on what to do when export fails. Because the first time, it will.", "Thanks for watching."]
+    show: [{ at: 0, title: "Export, the guide", s: "divine-benevolence.github.io/export" }]

@@ -7,6 +7,7 @@ python3 tools/run_snippets.py --check [page ...]   fail if a printed output is s
 Every block starts in a new empty folder, on one thread, without a graphics card. The files of code/ can be imported.
 Numbers may differ by 2 in the last printed digit, because processors round differently. A block that begins with
 "# timed" is run too, but its numbers are not compared: they belong to the machine named on the page.
+A block that begins with "# network" downloads something; --offline leaves it out. Set HF_HOME to keep the downloads.
 """
 import os, pathlib, re, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
@@ -31,7 +32,7 @@ def same(a, b, timed):
         if x != y and ("." not in x or abs(float(x) - float(y)) > max(2.01 * 10 ** -len(x.split("e")[0].split(".")[1]), abs(float(x)) * 2e-3)): return False
     return True
 pages = {f: f.read_text() for f in sorted(root.glob("*.md")) if not only or f.stem in only}
-jobs = [(f, m) for f, t in pages.items() for m in RX.finditer(t)]; bad = 0
+jobs = [(f, m) for f, t in pages.items() for m in RX.finditer(t) if not ("--offline" in sys.argv and m[2].startswith("# network"))]; bad = 0
 clock = [i for i, (f, m) in enumerate(jobs) if m[2].startswith("# timed")]; rest = [i for i in range(len(jobs)) if i not in clock]; res = {}
 with ThreadPoolExecutor(4) as ex: res.update(zip(rest, ex.map(go, [jobs[i] for i in rest])))
 for i in clock: res[i] = go(jobs[i])           # alone, so that nothing disturbs the clock

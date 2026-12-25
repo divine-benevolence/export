@@ -66,3 +66,7 @@ gguf-spec: {"title": "GGUF specification", "url": "https://github.com/ggml-org/g
 vllm: {"title": "vLLM", "url": "https://github.com/vllm-project/vllm", "by": "vLLM project", "year": 2026, "kind": "Language models"}
 sigstore-models: {"title": "Model signing", "url": "https://github.com/sigstore/model-transparency", "by": "OpenSSF and Sigstore", "year": 2026, "kind": "Trust"}
 digits-data: {"title": "Optical recognition of handwritten digits", "url": "https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits", "by": "Alpaydin and Kaynak", "year": 1998, "kind": "Data"}
+pocket-tts: {"title": "Pocket TTS, the voice of the film", "url": "https://github.com/kyutai-labs/pocket-tts", "by": "Kyutai", "year": 2026, "kind": "The film", "note": "Speech model, weights under CC BY 4.0."}
+tts-voices: {"title": "Voices for the speech model: Alba MacKenna", "url": "https://huggingface.co/kyutai/tts-voices", "by": "Kyutai", "kind": "The film", "note": "The recording of the reader is under CC BY 4.0."}
+blender: {"title": "Blender, with the Cycles renderer", "url": "https://www.blender.org/", "by": "Blender Foundation", "kind": "The film"}
+ffmpeg: {"title": "FFmpeg", "url": "https://ffmpeg.org/", "kind": "The film"}
