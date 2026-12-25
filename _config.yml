@@ -1,0 +1,25 @@
+title: "Export"
+description: "Model lowering, floor by floor: capture a PyTorch model as a graph, rewrite it, quantize it, and land it in ONNX Runtime, TensorRT, ExecuTorch, Core ML, OpenVINO or LiteRT. One small net rides all the way down, and every listing is real. December 2026, after TorchScript."
+baseurl: "/export"
+url: "https://divine-benevolence.github.io"
+repo: "https://github.com/divine-benevolence/export"
+edition: "December 2026"
+markdown: kramdown
+highlighter: rouge
+kramdown:
+  input: GFM
+  hard_wrap: false
+plugins:
+  - jekyll-sitemap
+  - jekyll-relative-links
+relative_links:
+  enabled: true
+include:
+  - README.md
+exclude:
+  - tools/
+  - vendor/
+  - Gemfile
+  - Gemfile.lock
+  - LICENSE
+  - CLAUDE.md

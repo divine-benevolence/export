@@ -1,0 +1,45 @@
+- part: Start here
+  line: 0
+  pages:
+    - { title: Home, url: / }
+    - { title: The Big Picture, url: /big_picture }
+    - { title: "The Film", url: /video }
+    - { title: "The Periodic Table", url: /table }
+- part: Getting in
+  line: 1
+  pages:
+    - { n: 1, title: Why lower a model, url: /01_why_lower, tease: "Python is a fine place to design a model and a poor place to run it." }
+    - { n: 2, title: Capturing a graph, url: /02_capture, tease: "Trace, script, export: what each one saw, and which is left." }
+    - { n: 3, title: Reading an exported program, url: /03_exported_program, tease: "Graph, signature, constraints. Every line has a job." }
+    - { n: 4, title: When export fails, url: /04_when_it_fails, tease: "Six reasons, and the small rewrite for each." }
+    - { n: 5, title: Dynamic shapes, url: /05_dynamic_shapes, tease: "Which sizes may change, and who promises it." }
+- part: Going down
+  line: 2
+  pages:
+    - { n: 6, title: Operators and decompositions, url: /06_decompositions, tease: "Two thousand operators above, two hundred below." }
+    - { n: 7, title: MLIR and StableHLO, url: /07_mlir, tease: "One infrastructure, many languages, one step at a time." }
+    - { n: 8, title: Rewriting the graph, url: /08_graph_passes, tease: "Fold, fuse, delete. Then write a pass of your own." }
+    - { n: 9, title: Quantized graphs, url: /09_quantized_graphs, tease: "Q and DQ are promises. The backend has to keep them." }
+    - { n: 10, title: Memory and layout, url: /10_memory, tease: "Every buffer gets an address before anything runs." }
+    - { n: 11, title: Down to machine code, url: /11_codegen, tease: "Loops, vectors, and the kernel library that beats both." }
+- part: Landing
+  line: 3
+  pages:
+    - { n: 12, title: ONNX and ONNX Runtime, url: /12_onnx, tease: "The common file format, and the runtime that reads it." }
+    - { n: 13, title: TensorRT, url: /13_tensorrt, tease: "The last bit of speed on an NVIDIA card." }
+    - { n: 14, title: ExecuTorch, url: /14_executorch, tease: "PyTorch without PyTorch, on phones and smaller." }
+    - { n: 15, title: "Core ML, OpenVINO, LiteRT", url: /15_vendor_runtimes, tease: "Three vendors, one net, three answers." }
+    - { n: 16, title: Language models, url: /16_llms, tease: "Why an LLM is rarely exported as one graph." }
+- part: Trust
+  line: 4
+  pages:
+    - { n: 17, title: "Is it still the same model?", url: /17_parity, tease: "Compare numbers, then layers, then decisions." }
+    - { n: 18, title: Shipping it, url: /18_shipping, tease: "Versions, signatures, tests, and a way back." }
+- part: Reference
+  line: 5
+  pages:
+    - { n: A, title: "Which route?", url: /a_which_route, tease: "From where you are to where it must run." }
+    - { n: B, title: Error messages, url: /b_errors, tease: "What they say and what they mean." }
+    - { title: All labs, url: /labs }
+    - { title: Glossary, url: /glossary }
+    - { title: Sources & Further Reading, url: /sources }

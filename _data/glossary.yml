@@ -1,0 +1,44 @@
+- {"t": "Lowering", "d": "Rewriting a program in a language that is closer to the machine.", "u": "/01_why_lower", "a": ["lowered"]}
+- {"t": "Intermediate representation", "d": "A language in which a compiler keeps the program while it works on it.", "u": "/01_why_lower", "a": ["IR"]}
+- {"t": "Runtime", "d": "The program that loads a model file and runs it.", "u": "/12_onnx", "a": ["runtimes"]}
+- {"t": "Fake tensor", "d": "A tensor with shape and type but without numbers. Used to record a model.", "u": "/02_capture", "a": ["fake tensors"]}
+- {"t": "TorchScript", "d": "PyTorch's older way to save models, made with trace or script. Removed in version 2.16.", "u": "/02_capture"}
+- {"t": "Dynamo", "d": "The front end of torch.compile. It reads Python bytecode.", "u": "/02_capture"}
+- {"t": "ExportedProgram", "d": "What torch.export returns: a graph, its signature, the weights and the allowed sizes.", "u": "/03_exported_program"}
+- {"t": "Graph signature", "d": "The table that says which input of the graph is which weight, buffer or user input.", "u": "/03_exported_program"}
+- {"t": "Buffer", "d": "Numbers that belong to a model and are not learned, such as a running mean or a cache.", "u": "/03_exported_program", "a": ["buffers"]}
+- {"t": "Functionalization", "d": "Rewriting operations that change data in place as operations that return new data.", "u": "/03_exported_program"}
+- {"t": "Overload", "d": "One of several versions of an operator, for different kinds of arguments.", "u": "/03_exported_program"}
+- {"t": "Symbol", "d": "A letter that stands for a size that may change, with a range.", "u": "/05_dynamic_shapes", "a": ["symbols"]}
+- {"t": "ATen", "d": "PyTorch's library of tensor operators.", "u": "/06_decompositions"}
+- {"t": "Core ATen", "d": "The small subset of ATen that backends are expected to support.", "u": "/06_decompositions"}
+- {"t": "Decomposition", "d": "A rule that rewrites a large operator as several small ones.", "u": "/06_decompositions", "a": ["decompositions"]}
+- {"t": "Backend", "d": "The part of the toolchain that knows one kind of hardware.", "u": "/06_decompositions", "a": ["backends"]}
+- {"t": "MLIR", "d": "A kit for building compiler languages that can live side by side and be lowered into each other.", "u": "/07_mlir"}
+- {"t": "Dialect", "d": "One of the small languages in MLIR.", "u": "/07_mlir", "a": ["dialects"]}
+- {"t": "StableHLO", "d": "A specified, versioned set of about a hundred tensor operations.", "u": "/07_mlir"}
+- {"t": "TOSA", "d": "A small operator set with exact rules, made for embedded chips.", "u": "/07_mlir"}
+- {"t": "Pass", "d": "A program that walks through a graph and improves it.", "u": "/08_graph_passes", "a": ["passes"]}
+- {"t": "Fusion", "d": "Doing several operations in one kernel or one loop.", "u": "/08_graph_passes"}
+- {"t": "Constant folding", "d": "Computing at compile time what does not depend on the input.", "u": "/08_graph_passes"}
+- {"t": "Calibration", "d": "Running typical data through a model to find the range of each tensor.", "u": "/09_quantized_graphs"}
+- {"t": "Scale", "d": "The size of one step of a quantized number.", "u": "/09_quantized_graphs", "a": ["scales"]}
+- {"t": "Per channel", "d": "With one scale for each channel of a weight instead of one for all.", "u": "/09_quantized_graphs"}
+- {"t": "Memory planning", "d": "Giving every tensor an address before the program runs.", "u": "/10_memory"}
+- {"t": "Lifetime", "d": "From the operation that writes a tensor to the last one that reads it.", "u": "/10_memory"}
+- {"t": "Layout", "d": "The order in which the numbers of a tensor lie in memory.", "u": "/10_memory"}
+- {"t": "Kernel", "d": "A piece of machine code that carries out one operation.", "u": "/11_codegen", "a": ["kernels"]}
+- {"t": "Vector instructions", "d": "Instructions that do the same to 8 or 16 numbers at once.", "u": "/11_codegen"}
+- {"t": "Micro-kernel", "d": "The innermost piece of a matrix product, tuned by hand for one processor.", "u": "/11_codegen"}
+- {"t": "ONNX", "d": "An open file format for models, with a specification of each operator.", "u": "/12_onnx"}
+- {"t": "Opset", "d": "The version number of ONNX's operator definitions.", "u": "/12_onnx"}
+- {"t": "Execution provider", "d": "A plug-in of ONNX Runtime for one kind of device.", "u": "/12_onnx", "a": ["execution providers"]}
+- {"t": "Engine", "d": "In TensorRT: the finished program for one GPU family. In serving: a program that runs language models.", "u": "/13_tensorrt", "a": ["engines"]}
+- {"t": "Delegate", "d": "In ExecuTorch: a backend that takes over a part of the graph.", "u": "/14_executorch", "a": ["delegates"]}
+- {"t": "Partitioner", "d": "Decides which nodes of a graph go to which backend.", "u": "/14_executorch"}
+- {"t": "NPU", "d": "A processor built for neural nets, usually on 8-bit integers.", "u": "/15_vendor_runtimes", "a": ["NPUs"]}
+- {"t": "KV cache", "d": "What a language model remembers of the text so far, layer by layer.", "u": "/16_llms"}
+- {"t": "Prefill", "d": "Reading the whole prompt in one go.", "u": "/16_llms"}
+- {"t": "Decode", "d": "Producing one token after the other.", "u": "/16_llms"}
+- {"t": "GGUF", "d": "A file format with weights and a description of the model, used by llama.cpp.", "u": "/16_llms"}
+- {"t": "Manifest", "d": "A label for a model file: what it is, how it was made, how to use it, which tests it passed.", "u": "/18_shipping"}

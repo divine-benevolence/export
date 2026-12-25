@@ -1,0 +1,4 @@
+---
+layout: null
+---
+[{% assign first = true %}{% for p in site.data.nav %}{% for it in p.pages %}{% assign u = it.url | append: '.html' %}{% if it.url == '/' %}{% assign u = '/' %}{% endif %}{% for pg in site.pages %}{% if pg.url == u or pg.url == it.url %}{% unless first %},{% endunless %}{% assign first = false %}{"t":{{ it.title | strip_html | jsonify }},"u":{{ it.url | jsonify }},"n":{{ it.n | jsonify }},"d":{{ pg.dek | strip_html | jsonify }},"x":{{ pg.content | markdownify | strip_html | strip_newlines | replace: '  ', ' ' | truncate: 9000 | jsonify }}}{% break %}{% endif %}{% endfor %}{% endfor %}{% endfor %}{% for g in site.data.glossary %}{% unless first %},{% endunless %}{% assign first = false %}{"t":{{ g.t | jsonify }},"u":"{{ site.data.site.glossary_url }}#g-{{ g.t | slugify }}","n":null,"d":{{ g.d | jsonify }},"x":{{ g.d | jsonify }}}{% endfor %}]

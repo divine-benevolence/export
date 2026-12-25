@@ -1,0 +1,14 @@
+---
+layout: null
+permalink: /llms.txt
+---
+# {{ site.title }}
+
+> {{ site.description }}
+
+Edition: {{ site.edition }}. Source: {{ site.repo }}
+{% for p in site.data.nav %}
+## {{ p.part }}
+{% for it in p.pages %}{% assign u = it.url | append: '.html' %}{% assign dek = '' %}{% for pg in site.pages %}{% if pg.url == u %}{% assign dek = pg.dek %}{% endif %}{% endfor %}
+- [{{ it.title }}]({{ site.url }}{{ site.baseurl }}{{ it.url }}){% if dek != '' %}: {{ dek | strip_html }}{% endif %}{% endfor %}
+{% endfor %}

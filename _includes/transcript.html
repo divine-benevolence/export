@@ -1,0 +1,5 @@
+<div class="transcript" id="transcript">
+{%- for s in site.data.video.scenes -%}{%- assign tm = s.start | floor -%}{%- assign mm = tm | divided_by: 60 -%}{%- assign ss = tm | modulo: 60 | prepend: "0" | slice: -2, 2 %}
+<h3><a href="#transcript" data-at="{{ s.start }}">{{ mm }}:{{ ss }}</a>{{ s.h }}</h3><p>{{ s.text }}</p>
+{%- endfor %}
+</div>

@@ -1,0 +1,14 @@
+short: Export
+brand: Export
+key: ex
+default_theme: day
+themes: [[day, Concrete], [sepia, Sepia], [night, Night], [signature, Lift car], [blueprint, Blueprint], [phosphor, Phosphor], [amber, Amber], [neon, Neon]]
+fonts: "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Spectral:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+prose_a: Spectral
+prose_b: Barlow
+prev: Floor above
+next: Floor below
+ten_title: Told to a ten-year-old
+search_hint: "Search: torch.export, ONNX, dynamic shapes, Q/DQ, .pte…"
+glossary_url: /glossary
+colophon: "Set in Barlow and Spectral. Examples with an output below them were run on PyTorch 2.16.0, ONNX 1.24, ONNX Runtime 1.29, ExecuTorch 1.6.0, OpenVINO 2026.5.1, LiteRT and Core ML Tools 9.0, on an ordinary processor."

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+{%- assign S = site.data.site -%}
+{%- comment -%} Locate this page in the navigation (nav.yml: parts → pages). {%- endcomment -%}
+{%- assign flat = "" | split: "" -%}{%- assign part = nil -%}{%- assign me = nil -%}{%- assign idx = -1 -%}{%- assign k = 0 -%}
+{%- for p in site.data.nav -%}{%- for it in p.pages -%}
+  {%- assign flat = flat | push: it -%}
+  {%- assign u = it.url | append: '.html' -%}{%- assign ud = it.url | append: 'index.html' -%}
+  {%- if page.url == it.url or page.url == u or page.url == ud -%}{%- assign me = it -%}{%- assign part = p -%}{%- assign idx = k -%}{%- endif -%}
+  {%- assign k = k | plus: 1 -%}
+{%- endfor -%}{%- endfor -%}
+{%- assign home = false -%}{%- if page.url == '/' or page.url == '/index.html' -%}{%- assign home = true -%}{%- endif -%}
+{%- assign words = content | strip_html | number_of_words -%}{%- assign mins = words | divided_by: 210 | plus: 1 -%}
+{%- assign ptitle = page.title | default: me.title -%}
+<html lang="en" data-theme="{{ S.default_theme }}" data-accent="auto" data-size="m" data-prose="serif">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if home %}{{ site.title }}{% else %}{{ ptitle | strip_html }} — {{ S.short }}{% endif %}</title>
+  <meta property="og:title" content="{% if home %}{{ site.title | escape }}{% else %}{{ ptitle | strip_html | escape }} — {{ S.short }}{% endif %}">
+  <meta property="og:description" content="{{ page.description | default: page.dek | default: site.description | strip_html | strip_newlines | escape }}">
+  <link rel="icon" type="image/svg+xml" href="{{ '/assets/mark.svg' | relative_url }}">
+  <link rel="alternate" type="text/plain" title="Index for agents" href="{{ '/llms.txt' | relative_url }}">
+  <script>
+    /* Reading preferences, applied before first paint. */
+    (function () {
+      var d = document.documentElement, p = {}, K = '{{ S.key }}';
+      try { p = JSON.parse(localStorage.getItem(K + '-prefs') || '{}') || {}; } catch (e) {}
+      ['theme', 'accent', 'size', 'prose'].forEach(function (k) { if (/^[a-z]+$/.test(p[k] || '')) d.setAttribute('data-' + k, p[k]); });
+      try { var w = JSON.parse(localStorage.getItem(K + '-warmth') || 'null'); if (w && w.v && d.getAttribute('data-theme') === 'sepia') for (var t in w.v) d.style.setProperty(t, w.v[t]); } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="{{ S.fonts }}" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/assets/css/kit.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/more.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+  {%- for s in page.styles %}
+  <link rel="stylesheet" href="{{ s | relative_url }}">
+  {%- endfor %}
+  {% include seo.html %}
+</head>
+<body class="{% if home %}is-home{% elsif page.wide %}is-wide{% else %}is-chapter{% endif %}{% if page.bodyclass %} {{ page.bodyclass }}{% endif %}">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <button class="tb" id="navBtn" aria-label="Open the contents" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title | escape }}: home">{% include mark.html %}<span class="brand-w">{{ S.brand }}</span></a>
+    {%- if me.n and home == false %}<span class="where"><b>{{ me.n }}</b><span>{{ me.title }}</span></span>{% endif %}
+    <div class="top-r">
+      <a class="tb tb-home" href="https://divine-benevolence.github.io/" title="All guides"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5M6.5 10v9h11v-9" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg><span>All guides</span></a>
+      <button class="tb tb-search" id="searchBtn" aria-label="Search (press /)"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Search</span><kbd>/</kbd></button>
+      <button class="tb tb-pal" id="prefsOpen" title="Appearance" aria-label="Appearance: theme, accent, text" aria-controls="prefs" aria-expanded="false" aria-haspopup="dialog"><svg class="palette-ic" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path class="pi-body" d="M12 3.2c-5 0-9 3.7-9 8.4 0 4.3 3.4 7.9 7.7 8.2 1.4.1 2.2-.8 2.2-1.8 0-.6-.3-1-.6-1.4-.3-.4-.5-.8-.5-1.3 0-1 .8-1.7 1.8-1.7h2.2c2.9 0 5.2-2.2 5.2-5 0-3.9-4-7.4-9-7.4z"/><circle class="pi-1" cx="7.6" cy="11.3" r="1.45"/><circle class="pi-2" cx="10.2" cy="7.4" r="1.45"/><circle class="pi-3" cx="14.6" cy="7.2" r="1.45"/><circle class="pi-4" cx="17.4" cy="10.6" r="1.45"/></svg></button>
+    </div>
+    <div class="prog" id="prog" aria-hidden="true"><i></i></div>
+  </header>
+
+  <div class="prefs" id="prefs" role="dialog" aria-label="Appearance" hidden>
+    <div class="pf-row"><span class="pf-k">Theme</span><div class="pf-themes" role="radiogroup" aria-label="Theme" data-pref="theme">
+      {%- for t in S.themes %}<button role="radio" data-v="{{ t[0] }}" class="th th-{{ t[0] }}"><i></i><span>{{ t[1] }}</span></button>{% endfor %}</div></div>
+    <div class="pf-row pf-warmth" data-warmth="{{ S.key }}-warmth" hidden><span class="pf-k">Warmth</span></div>
+    <div class="pf-row"><span class="pf-k">Accent</span><div class="pf-acc" role="radiogroup" aria-label="Accent" data-pref="accent">
+      {%- assign accs = "auto,red,orange,ochre,green,teal,blue,violet,ink" | split: "," -%}{%- for a in accs %}<button role="radio" data-v="{{ a }}" class="ac ac-{{ a }}" title="{{ a }}" aria-label="{{ a }}"></button>{% endfor %}</div></div>
+    <div class="pf-row"><span class="pf-k">Text</span>
+      <div class="pf-seg" role="radiogroup" aria-label="Text size" data-pref="size"><button role="radio" data-v="s" aria-label="Small"><span style="font-size:.78em">A</span></button><button role="radio" data-v="m" aria-label="Medium">A</button><button role="radio" data-v="l" aria-label="Large"><span style="font-size:1.25em">A</span></button></div>
+      <div class="pf-seg" role="radiogroup" aria-label="Typeface" data-pref="prose"><button role="radio" data-v="serif">{{ S.prose_a | default: "Serif" }}</button><button role="radio" data-v="sans">{{ S.prose_b | default: "Sans" }}</button></div></div>
+    <div class="pf-row pf-foot"><span id="readCount">0 read</span><button id="readReset" type="button">Reset progress</button></div>
+  </div>
+
+  <nav class="nav" id="nav" aria-label="Contents">
+    <ol class="nav-l">
+    {%- for p in site.data.nav %}
+      <li class="nav-p l-{{ p.line }}"><span class="nav-pt">{{ p.part }}</span>
+        <ol>
+        {%- for it in p.pages %}
+          <li class="nav-i{% if it.url == me.url %} here{% endif %}"><a href="{{ it.url | relative_url }}" data-u="{{ it.url }}"{% if it.url == me.url %} aria-current="page"{% endif %}><i class="stop"></i><span class="nav-n">{{ it.n }}</span><span class="nav-t">{{ it.title }}</span></a>{% if it.url == me.url and home == false %}<ol class="nav-toc" id="toc"></ol>{% endif %}</li>
+        {%- endfor %}
+        </ol>
+      </li>
+    {%- endfor %}
+    </ol>
+    <p class="nav-f"><a href="{{ site.repo }}">Source on GitHub</a></p>
+  </nav>
+  <div class="scrim" id="scrim" hidden></div>
+
+  <main id="main" class="main{% if part %} l-{{ part.line }}{% endif %}">
+  {%- if home or page.bare %}
+    {{ content }}
+  {%- else %}
+    <header class="hd">
+      <p class="hd-e">{% if me.n %}<b class="hd-n" aria-label="{{ me.n }}">{% assign nn = me.n | append: '' %}{% if nn.size < 2 and nn != 'A' and nn != 'B' and nn != 'C' %}<i>0</i>{% endif %}{% assign ds = nn | split: '' %}{% for c in ds %}<i>{{ c }}</i>{% endfor %}</b>{% endif %}<span>{{ part.part }}</span>{% if me.n %}<span class="hd-m">{{ mins }} min</span>{% endif %}</p>
+      <h1>{{ ptitle }}</h1>
+      {%- if page.dek %}<p class="hd-d">{{ page.dek }}</p>{% endif %}
+      {%- if page.hero %}<figure class="plate hero" data-fig="{{ page.hero }}"></figure>{% endif %}
+    </header>
+    <article class="prose" id="content">
+{{ content }}
+    {%- if page.sum %}
+      <section class="sum" id="in-short" aria-labelledby="in-short-h"><h2 id="in-short-h">In short</h2><ul>
+      {%- for s in page.sum %}<li>{{ s | markdownify | remove: '<p>' | remove: '</p>' }}</li>{% endfor %}</ul></section>
+    {%- endif %}
+    {%- if page.quiz %}
+      <section class="quiz" id="check-yourself"><h2 id="check-yourself-h">Check yourself</h2>
+      {%- for q in page.quiz %}<details><summary>{{ q.q | markdownify | remove: "<p>" | remove: "</p>" | strip_newlines }}</summary><div>{{ q.a | markdownify }}</div></details>{% endfor %}</section>
+    {%- endif %}
+    {%- if page.ten %}
+      <section class="ten" id="for-a-ten-year-old" aria-labelledby="ten-h">
+        <h2 id="ten-h">{{ S.ten_title | default: "Told to a ten-year-old" }}</h2>
+        <div class="ten-b">{{ page.ten | markdownify }}</div>
+        {%- if page.try %}<div class="ten-t"><b>Try it</b>{{ page.try | markdownify }}</div>{% endif %}
+      </section>
+    {%- endif %}
+    {%- if page.near %}
+      <section class="near" id="from-the-other-guides"><h2 id="near-h">From the other guides</h2><ul>
+      {%- for n in page.near %}<li><a href="https://divine-benevolence.github.io/{{ n.u }}"><b>{{ n.t }}</b><span>{{ n.w }}</span></a></li>{% endfor %}</ul></section>
+    {%- endif %}
+    {%- if page.src %}
+      <section class="refs" id="sources-for-this-page"><h2 id="refs-h">Sources for this page</h2><ol>
+      {%- for id in page.src %}{%- assign s = site.data.sources[id] -%}
+        <li><a href="{{ s.url }}">{{ s.title }}</a>{% if s.by %} <span>{{ s.by }}{% if s.year %}, {{ s.year }}{% endif %}</span>{% endif %}</li>
+      {%- endfor %}</ol></section>
+    {%- endif %}
+    </article>
+  {%- endif %}
+  {%- if home == false %}
+    <div class="end">
+      {%- if me.n %}<button id="markRead" class="mark" type="button" aria-pressed="false"><i></i><span>Mark as read</span></button>{% endif %}
+      <nav class="pager" aria-label="Previous and next">
+        {%- assign pi = idx | minus: 1 -%}{%- assign ni = idx | plus: 1 -%}
+        {%- if idx > 0 %}{% assign q = flat[pi] %}<a class="pg pp" href="{{ q.url | relative_url }}"><span>{{ S.prev | default: "Previous" }}</span><b>{{ q.title }}</b></a>{% endif %}
+        {%- if ni < flat.size and idx >= 0 %}{% assign q = flat[ni] %}<a class="pg pn" href="{{ q.url | relative_url }}"><span>{{ S.next | default: "Next" }}</span><b>{{ q.title }}</b></a>{% endif %}
+      </nav>
+    </div>
+  {%- endif %}
+    <footer class="foot">{% include feedback.html %}<p>{{ site.title }}. Edition of {{ site.edition }}. <a href="{{ site.repo }}">GitHub</a>, <a href="{{ '/llms.txt' | relative_url }}">llms.txt</a>, <a href="{{ '/sources.html' | relative_url }}">Sources &amp; further reading</a>, <a href="https://divine-benevolence.github.io/">More guides</a></p><p class="foot-c">{{ S.colophon }}</p></footer>
+  </main>
+
+  <div class="find" id="find" role="dialog" aria-modal="true" aria-label="Search" hidden><div class="find-b"><input id="findIn" type="text" placeholder="{{ S.search_hint | default: 'Search pages and terms' }}" autocomplete="off" spellcheck="false" aria-label="Search"><ol id="findOut"></ol></div></div>
+  <div class="pop" id="pop" role="tooltip" hidden></div>
+  <script>window.KIT = { key: {{ S.key | jsonify }}, base: {{ site.baseurl | jsonify }}, url: {{ me.url | jsonify }}, tracked: {{ me.n | jsonify }}, all: [{% assign first = true %}{% for it in flat %}{% if it.n %}{% unless first %},{% endunless %}{{ it.url | jsonify }}{% assign first = false %}{% endif %}{% endfor %}] };</script>
+  <script src="{{ '/assets/js/kit.js' | relative_url }}" defer></script>
+  <script src="{{ '/assets/js/warmth.js' | relative_url }}" defer></script>
+  <script src="{{ '/assets/js/viz.js' | relative_url }}" defer></script>
+  <script src="{{ '/assets/js/more.js' | relative_url }}" defer></script>
+  <script src="{{ '/assets/js/data.js' | relative_url }}" defer></script>
+  <script src="{{ '/assets/js/figs.js' | relative_url }}" defer></script>
+  <script src="{{ '/assets/js/labs.js' | relative_url }}" defer></script>
+  {%- for s in page.scripts %}
+  <script src="{{ s | relative_url }}" defer></script>
+  {%- endfor %}
+</body>
+</html>

@@ -1,0 +1,9 @@
+{%- comment -%} Feedback opens a pre-filled GitHub issue. footbar.js adds Star, Bookmark, Share and Cite beside it. {%- endcomment -%}
+{%- capture fb_t -%}Feedback: {{ page.title | default: site.title | strip_html | strip_newlines }}{%- endcapture -%}
+{%- capture fb_b -%}Page: {{ site.url }}{{ site.baseurl }}{{ page.url }}
+
+What is wrong, unclear or missing?
+
+{% endcapture -%}
+<p class="fb"><a class="fb-btn" href="{{ site.repo }}/issues/new?title={{ fb_t | url_encode }}&amp;body={{ fb_b | url_encode }}" target="_blank" rel="noopener">Give feedback on this page</a></p>
+<script src="{{ '/assets/js/footbar.js' | relative_url }}" defer></script>

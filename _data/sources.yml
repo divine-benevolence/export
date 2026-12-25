@@ -1,0 +1,68 @@
+pt-export: {"title": "torch.export", "url": "https://docs.pytorch.org/docs/stable/export.html", "by": "PyTorch", "year": 2026, "kind": "PyTorch"}
+pt-export-ir: {"title": "torch.export IR specification", "url": "https://docs.pytorch.org/docs/stable/export.ir_spec.html", "by": "PyTorch", "kind": "PyTorch"}
+pt-export-faq: {"title": "torch.export frequently asked questions and errors", "url": "https://docs.pytorch.org/docs/stable/export.html#read-more", "by": "PyTorch", "kind": "PyTorch"}
+pt-draft: {"title": "Draft export", "url": "https://docs.pytorch.org/docs/stable/draft_export.html", "by": "PyTorch", "kind": "PyTorch"}
+pt-cond: {"title": "Control flow: torch.cond", "url": "https://docs.pytorch.org/docs/stable/cond.html", "by": "PyTorch", "kind": "PyTorch"}
+pt-dynamic: {"title": "Expressing dynamism in torch.export", "url": "https://docs.pytorch.org/docs/stable/export.html#expressing-dynamism", "by": "PyTorch", "kind": "PyTorch"}
+pt-core-aten: {"title": "IRs: Core ATen and Prims", "url": "https://docs.pytorch.org/docs/stable/torch.compiler_ir.html", "by": "PyTorch", "kind": "PyTorch"}
+pt-216: {"title": "PyTorch 2.16.0 release notes", "url": "https://github.com/pytorch/pytorch/releases/tag/v2.16.0", "by": "PyTorch", "year": 2026, "kind": "PyTorch"}
+pt-jit-removed: {"title": "TorchScript, documentation of version 2.10 with its deprecation notice", "url": "https://docs.pytorch.org/docs/2.10/jit.html", "by": "PyTorch", "year": 2026, "kind": "PyTorch", "note": "The removal itself was checked by running PyTorch 2.16.0."}
+pt-fx: {"title": "torch.fx", "url": "https://docs.pytorch.org/docs/stable/fx.html", "by": "PyTorch", "kind": "PyTorch"}
+pt-onnx: {"title": "torch.onnx", "url": "https://docs.pytorch.org/docs/stable/onnx.html", "by": "PyTorch", "kind": "PyTorch"}
+pt2-archive: {"title": "PT2 archive specification", "url": "https://docs.pytorch.org/docs/stable/export.pt2_archive.html", "by": "PyTorch", "kind": "PyTorch"}
+pt2e: {"title": "PyTorch 2 export quantization", "url": "https://docs.pytorch.org/ao/stable/pt2e_quantization/index.html", "by": "torchao", "year": 2026, "kind": "PyTorch"}
+pep523: {"title": "PEP 523: adding a frame evaluation API to CPython", "url": "https://peps.python.org/pep-0523/", "by": "Cannon and Viehland", "year": 2016, "kind": "Papers and specifications"}
+dynamo-paper: {"title": "PyTorch 2: faster machine learning through dynamic Python bytecode transformation and graph compilation", "url": "https://doi.org/10.1145/3620665.3640366", "by": "Ansel and others", "year": 2024, "kind": "Papers and specifications"}
+fx-paper: {"title": "torch.fx: practical program capture and transformation for deep learning in Python", "url": "https://arxiv.org/abs/2112.08429", "by": "Reed and others", "year": 2021, "kind": "Papers and specifications"}
+relay-paper: {"title": "Relay: a high-level compiler for deep learning", "url": "https://arxiv.org/abs/1904.08368", "by": "Roesch and others", "year": 2019, "kind": "Papers and specifications"}
+bn-fold: {"title": "Batch normalization", "url": "https://arxiv.org/abs/1502.03167", "by": "Ioffe and Szegedy", "year": 2015, "kind": "Papers and specifications"}
+jacob-paper: {"title": "Quantization and training of neural networks for efficient integer-arithmetic-only inference", "url": "https://arxiv.org/abs/1712.05877", "by": "Jacob and others", "year": 2017, "kind": "Papers and specifications"}
+qdq-nvidia: {"title": "Integer quantization for deep learning inference: principles and empirical evaluation", "url": "https://arxiv.org/abs/2004.09602", "by": "Wu and others", "year": 2020, "kind": "Papers and specifications"}
+goto-paper: {"title": "Anatomy of high-performance matrix multiplication", "url": "https://doi.org/10.1145/1356052.1356053", "by": "Goto and van de Geijn", "year": 2008, "kind": "Papers and specifications"}
+goldberg: {"title": "What every computer scientist should know about floating-point arithmetic", "url": "https://doi.org/10.1145/103162.103163", "by": "Goldberg", "year": 1991, "kind": "Papers and specifications"}
+tflm-paper: {"title": "TensorFlow Lite Micro: embedded machine learning on TinyML systems", "url": "https://arxiv.org/abs/2010.08678", "by": "David and others", "year": 2020, "kind": "Papers and specifications"}
+mcunet: {"title": "MCUNetV2: memory-efficient patch-based inference for tiny deep learning", "url": "https://arxiv.org/abs/2110.15352", "by": "Lin and others", "year": 2021, "kind": "Papers and specifications"}
+google-mltest: {"title": "The ML test score: a rubric for ML production readiness", "url": "https://research.google/pubs/pub46555/", "by": "Breck and others", "year": 2017, "kind": "Papers and specifications"}
+mlir-paper: {"title": "MLIR: scaling compiler infrastructure for domain specific computation", "url": "https://arxiv.org/abs/2002.11054", "by": "Lattner and others", "year": 2020, "kind": "Papers and specifications"}
+mlir-docs: {"title": "MLIR documentation", "url": "https://mlir.llvm.org/docs/", "by": "LLVM project", "kind": "Compilers"}
+linalg: {"title": "The linalg dialect", "url": "https://mlir.llvm.org/docs/Dialects/Linalg/", "by": "LLVM project", "kind": "Compilers"}
+llvm: {"title": "LLVM", "url": "https://llvm.org/", "by": "LLVM project", "kind": "Compilers"}
+stablehlo-spec: {"title": "StableHLO specification", "url": "https://github.com/openxla/stablehlo/blob/main/docs/spec.md", "by": "OpenXLA", "kind": "Compilers"}
+tosa: {"title": "TOSA specification", "url": "https://www.mlplatform.org/tosa/", "by": "Arm and Linaro", "kind": "Compilers"}
+torch-mlir: {"title": "llvm/torch-mlir", "url": "https://github.com/llvm/torch-mlir", "by": "LLVM project", "year": 2026, "kind": "Compilers"}
+iree: {"title": "IREE", "url": "https://iree.dev/", "by": "IREE project", "year": 2026, "kind": "Compilers"}
+xnnpack: {"title": "XNNPACK", "url": "https://github.com/google/XNNPACK", "by": "Google", "kind": "Compilers"}
+kleidiai: {"title": "KleidiAI", "url": "https://github.com/ARM-software/kleidiai", "by": "Arm", "kind": "Compilers"}
+onnx-spec: {"title": "ONNX specification and versioning", "url": "https://onnx.ai/onnx/repo-docs/IR.html", "by": "ONNX project", "year": 2026, "kind": "ONNX and ONNX Runtime"}
+onnx-ops: {"title": "ONNX operators", "url": "https://onnx.ai/onnx/operators/", "by": "ONNX project", "year": 2026, "kind": "ONNX and ONNX Runtime"}
+ort-docs: {"title": "ONNX Runtime documentation", "url": "https://onnxruntime.ai/docs/", "by": "Microsoft", "year": 2026, "kind": "ONNX and ONNX Runtime"}
+ort-graph-opt: {"title": "Graph optimizations in ONNX Runtime", "url": "https://onnxruntime.ai/docs/performance/model-optimizations/graph-optimizations.html", "by": "Microsoft", "kind": "ONNX and ONNX Runtime"}
+ort-quant: {"title": "Quantize ONNX models", "url": "https://onnxruntime.ai/docs/performance/model-optimizations/quantization.html", "by": "Microsoft", "kind": "ONNX and ONNX Runtime"}
+ort-ep: {"title": "Execution providers", "url": "https://onnxruntime.ai/docs/execution-providers/", "by": "Microsoft", "kind": "ONNX and ONNX Runtime"}
+ort-shapes: {"title": "Making dynamic input shapes fixed", "url": "https://onnxruntime.ai/docs/tutorials/mobile/helpers/make-dynamic-shape-fixed.html", "by": "Microsoft", "kind": "ONNX and ONNX Runtime"}
+ort-genai: {"title": "ONNX Runtime GenAI", "url": "https://github.com/microsoft/onnxruntime-genai", "by": "Microsoft", "year": 2026, "kind": "ONNX and ONNX Runtime"}
+trt-docs: {"title": "TensorRT documentation", "url": "https://docs.nvidia.com/deeplearning/tensorrt/latest/", "by": "NVIDIA", "year": 2026, "kind": "NVIDIA"}
+trt-11: {"title": "TensorRT 11 release notes", "url": "https://docs.nvidia.com/deeplearning/tensorrt/latest/getting-started/release-notes-11/11.0.0.html", "by": "NVIDIA", "year": 2026, "kind": "NVIDIA", "note": "Weak typing removed in 11.0; no JetPack in 11.5."}
+trt-qdq: {"title": "Working with quantized types in TensorRT", "url": "https://docs.nvidia.com/deeplearning/tensorrt/latest/inference-library/work-quantized-types.html", "by": "NVIDIA", "kind": "NVIDIA"}
+torch-trt: {"title": "Torch-TensorRT", "url": "https://docs.pytorch.org/TensorRT/", "by": "NVIDIA and PyTorch", "year": 2026, "kind": "NVIDIA"}
+trtllm: {"title": "TensorRT-LLM", "url": "https://github.com/NVIDIA/TensorRT-LLM", "by": "NVIDIA", "year": 2026, "kind": "NVIDIA"}
+modelopt: {"title": "NVIDIA Model Optimizer", "url": "https://github.com/NVIDIA/Model-Optimizer", "by": "NVIDIA", "year": 2026, "kind": "NVIDIA"}
+polygraphy: {"title": "Polygraphy", "url": "https://github.com/NVIDIA/TensorRT/tree/main/tools/Polygraphy", "by": "NVIDIA", "kind": "NVIDIA"}
+et-docs: {"title": "ExecuTorch documentation", "url": "https://docs.pytorch.org/executorch/stable/", "by": "PyTorch", "year": 2026, "kind": "Devices"}
+et-10: {"title": "Introducing ExecuTorch 1.0", "url": "https://pytorch.org/blog/introducing-executorch-1-0/", "by": "PyTorch", "year": 2025, "kind": "Devices"}
+et-memory: {"title": "ExecuTorch memory planning", "url": "https://docs.pytorch.org/executorch/stable/compiler-memory-planning.html", "by": "PyTorch", "kind": "Devices"}
+et-backends: {"title": "ExecuTorch backends", "url": "https://docs.pytorch.org/executorch/stable/backends-overview.html", "by": "PyTorch", "kind": "Devices"}
+et-llm: {"title": "Exporting LLMs with ExecuTorch", "url": "https://docs.pytorch.org/executorch/stable/llm/getting-started.html", "by": "PyTorch", "kind": "Devices"}
+et-devtools: {"title": "ExecuTorch developer tools", "url": "https://docs.pytorch.org/executorch/stable/devtools-overview.html", "by": "PyTorch", "kind": "Devices"}
+coreai-guide: {"title": "WWDC26 machine learning guide", "url": "https://developer.apple.com/wwdc26/guides/machine-learning/", "by": "Apple", "year": 2026, "kind": "Devices"}
+wwdc-326: {"title": "Integrate on-device AI models into your app using Core AI", "url": "https://developer.apple.com/videos/play/wwdc2026/326", "by": "Apple", "year": 2026, "kind": "Devices"}
+coreai-torch: {"title": "apple/coreai-torch", "url": "https://github.com/apple/coreai-torch", "by": "Apple", "year": 2026, "kind": "Devices"}
+coreml-docs: {"title": "Core ML Tools guide", "url": "https://apple.github.io/coremltools/docs-guides/", "by": "Apple", "kind": "Devices"}
+openvino-docs: {"title": "OpenVINO documentation", "url": "https://docs.openvino.ai/", "by": "Intel", "year": 2026, "kind": "Devices"}
+litert-docs: {"title": "LiteRT overview", "url": "https://developers.google.com/edge/litert/overview", "by": "Google", "year": 2026, "kind": "Devices"}
+litert-torch: {"title": "google-ai-edge/litert-torch", "url": "https://github.com/google-ai-edge/litert-torch", "by": "Google", "year": 2026, "kind": "Devices"}
+litert-lm: {"title": "LiteRT-LM", "url": "https://github.com/google-ai-edge/LiteRT-LM", "by": "Google", "year": 2026, "kind": "Devices"}
+gguf-spec: {"title": "GGUF specification", "url": "https://github.com/ggml-org/ggml/blob/master/docs/gguf.md", "by": "ggml", "kind": "Language models"}
+vllm: {"title": "vLLM", "url": "https://github.com/vllm-project/vllm", "by": "vLLM project", "year": 2026, "kind": "Language models"}
+sigstore-models: {"title": "Model signing", "url": "https://github.com/sigstore/model-transparency", "by": "OpenSSF and Sigstore", "year": 2026, "kind": "Trust"}
+digits-data: {"title": "Optical recognition of handwritten digits", "url": "https://archive.ics.uci.edu/dataset/80/optical+recognition+of+handwritten+digits", "by": "Alpaydin and Kaynak", "year": 1998, "kind": "Data"}

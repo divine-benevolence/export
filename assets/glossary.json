@@ -1,0 +1,4 @@
+---
+layout: null
+---
+[{% for g in site.data.glossary %}{% unless forloop.first %},{% endunless %}{"t":{{ g.t | jsonify }},"a":{{ g.a | jsonify }},"d":{{ g.d | jsonify }},"u":{{ g.u | jsonify }}}{% endfor %}]

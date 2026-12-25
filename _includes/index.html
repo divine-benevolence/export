@@ -1,0 +1,8 @@
+<div class="hp wide" id="homeProg"></div>
+<div class="idx wide">
+{%- for g in site.data.nav %}{% if g.line > 0 %}
+<section class="l-{{ g.line }}"><h2>{{ g.part }}</h2><ul>
+{%- for p in g.pages %}{% if p.n %}<li><a href="{{ p.url | remove_first: '/' }}.html" data-u="{{ p.url }}"><b>{{ p.n }}</b><span>{{ p.title }}</span>{% if p.tease %}<em>{{ p.tease }}</em>{% endif %}</a></li>{% endif %}{% endfor -%}
+</ul></section>
+{%- endif %}{% endfor %}
+</div>

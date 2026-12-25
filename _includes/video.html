@@ -1,0 +1,12 @@
+{%- assign V = site.data.video -%}
+<div class="vid"><video id="vid" controls preload="metadata" playsinline poster="assets/video/poster.jpg" aria-describedby="transcript">
+<source src="assets/video/film.mp4" type="video/mp4">
+<track kind="captions" src="assets/video/film.en.vtt" srclang="en" label="English">
+<track kind="chapters" src="assets/video/film.chapters.vtt" srclang="en" label="Scenes">
+Your browser cannot play this video. <a href="assets/video/film.mp4">Download it</a> or read the transcript below.
+</video></div>
+<ol class="vid-scenes">
+{%- for s in V.scenes -%}{%- assign tm = s.start | floor -%}{%- assign mm = tm | divided_by: 60 -%}{%- assign ss = tm | modulo: 60 | prepend: "0" | slice: -2, 2 %}
+<li><a href="#transcript" data-at="{{ s.start }}"><span>{{ mm }}:{{ ss }}</span>{{ s.h }}</a></li>
+{%- endfor %}
+</ol>

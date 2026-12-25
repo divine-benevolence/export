@@ -1,0 +1,2 @@
+{%- assign D = site.data.elements -%}{%- assign O = site.data.elements_out -%}
+<script>window.PT = {"cats": {{ D.cats | jsonify }}, "groups": {{ D.groups | jsonify }}, "els": [{% for e in D.els %}{% unless forloop.first %},{% endunless %}{"s":{{ e.s | jsonify }},"name":{{ e.name | jsonify }},"g":{{ e.g }},"c":{{ e.c | jsonify }},"d":{{ e.d | jsonify }},"w":{{ e.w | jsonify }},"y":{{ e.y | jsonify }},"u":{{ e.u | jsonify }},"x":{{ e.x | jsonify }},"o":{% if e.o %}{{ e.o | jsonify }}{% else %}{{ O[e.s] | jsonify }}{% endif %}}{% endfor %}]};</script>

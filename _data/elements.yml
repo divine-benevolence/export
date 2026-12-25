@@ -1,0 +1,94 @@
+prelude: |
+  import warnings; warnings.filterwarnings("ignore")
+  import torch, net; torch.manual_seed(0)
+  m, x = net.load(), torch.randn(2, 1, 8, 8)
+  E = lambda **k: torch.export.export(m, (x,), **k)
+cats:
+  - { id: api, name: "PyTorch call" }
+  - { id: ir, name: "Language or graph" }
+  - { id: rw, name: "Rewrite" }
+  - { id: fi, name: "File format" }
+  - { id: rt, name: "Runtime or library" }
+  - { id: ck, name: "Check" }
+groups:
+  - { name: Capture }
+  - { name: Program }
+  - { name: Sizes }
+  - { name: Languages }
+  - { name: Passes }
+  - { name: Quantize }
+  - { name: Memory, d: "Memory and code" }
+  - { name: Files }
+  - { name: Servers }
+  - { name: Devices }
+  - { name: Language models }
+  - { name: Trust }
+els:
+  - { s: Ex, name: export, g: 0, c: api, u: /02_capture, d: "Records a whole model as a graph, or fails.", x: "p = torch.export.export(m, (x,))\nprint(type(p).__name__, sum(n.op == 'call_function' for n in p.graph.nodes), 'operations')" }
+  - { s: Dr, name: draft_export, g: 0, c: api, u: /04_when_it_fails, d: "Goes on after problems and lists all of them.", x: "p = torch.export.draft_export(m, (x,))\nprint(p._report.successful())" }
+  - { s: Ft, name: Fake tensor, g: 0, c: ir, u: /02_capture, d: "A tensor without numbers. It knows its shape, type and device.", x: "from torch._subclasses import FakeTensorMode\nwith FakeTensorMode():\n    a = torch.empty(50000, 50000); print((a @ a).shape)" }
+  - { s: Tc, name: torch.compile, g: 0, c: api, u: /02_capture, d: "Captures what it can and stays in Python. For speed, not for files.", x: "f = torch.compile(lambda a: torch.relu(a) * 2, backend='eager')\nprint(f(torch.tensor([-1.0, 3.0])))" }
+  - { s: Fx, name: torch.fx, g: 0, c: api, u: /08_graph_passes, d: "The graph data structure under all of this, and an older recorder.", x: "g = torch.fx.symbolic_trace(m)\nprint([n.name for n in g.graph.nodes])" }
+  - { s: Ts, name: TorchScript, g: 0, c: ir, u: /02_capture, y: "2018 to 2026", d: "trace and script. Removed in PyTorch 2.16.", x: "print(hasattr(torch.jit, 'trace'), hasattr(torch.jit, 'script'))" }
+  - { s: Gr, name: graph, g: 1, c: ir, u: /03_exported_program, d: "A flat list of nodes, each with a target, arguments and a value.", x: "n = [n for n in E().graph.nodes if n.op == 'call_function'][0]\nprint(n.target, n.args[0], tuple(n.meta['val'].shape))" }
+  - { s: Sg, name: graph_signature, g: 1, c: ir, u: /03_exported_program, d: "Which input is which weight, and which output is a changed buffer.", x: "print(E().graph_signature.user_inputs, len(E().graph_signature.parameters), 'parameters')" }
+  - { s: Mo, name: module(), g: 1, c: api, u: /03_exported_program, d: "Turns the program back into something you can call.", x: "print(E().module()(x).shape)" }
+  - { s: Uf, name: unflatten, g: 1, c: api, u: /03_exported_program, d: "Rebuilds the original tree of modules from the flat graph.", x: "print([n for n, _ in torch.export.unflatten(E()).named_children()])" }
+  - { s: Cd, name: torch.cond, g: 1, c: api, u: /04_when_it_fails, d: "Both branches in one graph, chosen when it runs.", x: "f = lambda a: torch.cond(a.sum() > 0, lambda a: a + 1, lambda a: a - 1, (a,))\nprint(f(torch.ones(2)), f(-torch.ones(2)))" }
+  - { s: Fu, name: Functionalize, g: 1, c: rw, u: /03_exported_program, d: "Operations in place become ordinary ones. State goes in and comes out.", x: "class C(torch.nn.Module):\n    def __init__(s): super().__init__(); s.register_buffer('n', torch.zeros(1))\n    def forward(s, a): s.n += 1; return a\np = torch.export.export(C(), (x,)).run_decompositions({})\nprint([o.kind.name for o in p.graph_signature.output_specs])" }
+  - { s: Di, name: Dim, g: 2, c: api, u: /05_dynamic_shapes, d: "A size that may change, with a name and limits.", x: "p = E(dynamic_shapes={'x': {0: torch.export.Dim('batch', max=64)}})\nprint(p.module()(torch.randn(9, 1, 8, 8)).shape)" }
+  - { s: Au, name: Dim.AUTO, g: 2, c: api, u: /05_dynamic_shapes, d: "Lets the exporter find out what can change.", x: "A = torch.export.Dim.AUTO\np = E(dynamic_shapes={'x': {0: A, 1: A}})\nprint(p.range_constraints)" }
+  - { s: Sy, name: SymInt, g: 2, c: ir, u: /05_dynamic_shapes, d: "The symbol itself, as it travels through the graph.", x: "p = E(dynamic_shapes={'x': {0: torch.export.Dim('b', max=64)}})\nn = [n for n in p.graph.nodes if n.name == 'flatten'][0]\nprint(type(n.meta['val'].shape[0]).__name__, n.meta['val'].shape[1])" }
+  - { s: Bu, name: Buckets, g: 2, c: rw, u: /05_dynamic_shapes, d: "A few fixed sizes instead of one flexible one. The application pads to the next.", x: "sizes = [16, 64, 256]\nfit = lambda n: next(s for s in sizes if s >= n)\nprint([fit(n) for n in (3, 40, 200)])" }
+  - { s: At, name: ATen, g: 3, c: ir, u: /06_decompositions, d: "PyTorch's operators, more than two thousand variants.", x: "print(torch.ops.aten.add.overloads())" }
+  - { s: Ca, name: Core ATen, g: 3, c: ir, u: /06_decompositions, d: "The subset that backends are asked to support.", x: "print(torch.Tag.core in torch.ops.aten.relu.default.tags, torch.Tag.core in torch.ops.aten.linear.default.tags)" }
+  - { s: Ed, name: Edge dialect, g: 3, c: ir, u: /14_executorch, d: "Core ATen with exact types, the inner language of ExecuTorch.", x: "from executorch.exir import to_edge\nprint([str(n.target).split('.')[-2] for n in to_edge(E()).exported_program().graph.nodes if n.op == 'call_function' and 'aten' in str(n.target)][:3])" }
+  - { s: Ml, name: MLIR, g: 3, c: ir, u: /07_mlir, y: 2019, d: "A kit for compiler languages. Many dialects, one syntax." }
+  - { s: Sh, name: StableHLO, g: 3, c: ir, u: /07_mlir, d: "About a hundred operations with versions. From JAX, PyTorch and TensorFlow to XLA and IREE." }
+  - { s: To, name: TOSA, g: 3, c: ir, u: /07_mlir, d: "A small, exact operator set for embedded chips, from Arm." }
+  - { s: Li, name: linalg, g: 3, c: ir, u: /07_mlir, d: "Tensor operations as loops with a body. The floor of fusion and tiling." }
+  - { s: Dc, name: Decompose, g: 4, c: rw, u: /06_decompositions, d: "Large operators become small ones.", x: "p = E().run_decompositions()\nprint([n.name for n in p.graph.nodes if n.op == 'call_function'])" }
+  - { s: Fo, name: Constant folding, g: 4, c: rw, u: /08_graph_passes, d: "What does not depend on the input is computed beforehand." }
+  - { s: Bn, name: Batch norm folding, g: 4, c: rw, u: /08_graph_passes, d: "The convolution absorbs the normalization that follows it.", x: "from torch.nn.utils.fusion import fuse_conv_bn_eval\nc = fuse_conv_bn_eval(m.conv, m.bn)\nprint(torch.allclose(c(x), m.bn(m.conv(x)), atol=1e-4))" }
+  - { s: Fs, name: Fusion, g: 4, c: rw, u: /08_graph_passes, d: "Several operations in one kernel or loop. Usually the largest gain." }
+  - { s: De, name: Dead code, g: 4, c: rw, u: /08_graph_passes, d: "Nodes whose result nobody reads are deleted.", x: "g = torch.fx.symbolic_trace(lambda a: (a * 5, a + 1)[1])\ng.graph.eliminate_dead_code(); print([n.name for n in g.graph.nodes])" }
+  - { s: Pt, name: Partition, g: 4, c: rw, u: /14_executorch, d: "Cuts the graph into pieces for different backends. Few large pieces are good." }
+  - { s: Qd, name: Q and DQ, g: 5, c: ir, u: /09_quantized_graphs, d: "Quantize and dequantize. In pairs they describe an integer calculation.", x: "s = 0.1\nq = torch.clamp(torch.round(torch.tensor([0.26, -3.0]) / s), -128, 127)\nprint(q, q * s)" }
+  - { s: Pe, name: PT2E, g: 5, c: api, u: /09_quantized_graphs, d: "prepare, calibrate, convert, on an exported graph.", x: "from torchao.quantization.pt2e.quantize_pt2e import prepare_pt2e, convert_pt2e\nprint(prepare_pt2e.__name__, convert_pt2e.__name__)" }
+  - { s: Qz, name: Quantizer, g: 5, c: api, u: /09_quantized_graphs, d: "Knows what a certain chip wants quantized, and how." }
+  - { s: Pc, name: Per-channel scale, g: 5, c: ir, u: /09_quantized_graphs, d: "One scale per output channel of a weight.", x: "w = m.conv.weight.detach()\nprint((w.abs().amax(dim=(1, 2, 3)) / 127)[:3])" }
+  - { s: Qk, name: Requantize, g: 5, c: rw, u: /09_quantized_graphs, d: "Three scales become one factor: a multiplication and a shift.", x: "M = 0.02 * 0.005 / 0.03\nshift = 31 + 8; mult = round(M * 2 ** shift)\nprint(mult, (12345 * mult) >> shift, round(12345 * M))" }
+  - { s: Mp, name: Memory plan, g: 6, c: rw, u: /10_memory, d: "Every tensor has an address before the program starts.", x: "from executorch.exir import to_edge\np = to_edge(torch.export.export(m, (x[:1],))).to_executorch()\nprint(p.executorch_program.execution_plan[0].non_const_buffer_sizes)" }
+  - { s: Nc, name: NCHW and NHWC, g: 6, c: ir, u: /10_memory, d: "Channels first or channels last. The same numbers in another order.", x: "a = torch.empty(1, 3, 4, 5)\nprint(a.stride(), a.to(memory_format=torch.channels_last).stride())" }
+  - { s: Ll, name: LLVM, g: 6, c: rt, u: /11_codegen, d: "Turns loops into machine code for nearly every processor." }
+  - { s: Ie, name: IREE, g: 6, c: rt, u: /11_codegen, d: "A compiler and runtime built on MLIR, for processors, Vulkan and GPUs." }
+  - { s: Xn, name: XNNPACK, g: 6, c: rt, u: /11_codegen, d: "Hand-tuned kernels for Arm and x86. Under ExecuTorch and LiteRT." }
+  - { s: Kl, name: KleidiAI, g: 6, c: rt, u: /11_codegen, d: "Arm's micro-kernels for its newest cores." }
+  - { s: P2, name: .pt2, g: 7, c: fi, u: /03_exported_program, d: "PyTorch's archive: JSON for the graph, raw bytes for the weights.", x: "import io; b = io.BytesIO(); torch.export.save(E(), b)\nprint(len(b.getvalue()), b.getvalue()[:2])" }
+  - { s: "On", name: ONNX, g: 7, c: fi, u: /12_onnx, y: 2017, d: "The common format, with a specification for every operator.", x: "p = torch.onnx.export(m, (x,), verbose=False)\nprint([n.op_type for n in p.model.graph])" }
+  - { s: Pf, name: .pte, g: 7, c: fi, u: /14_executorch, d: "ExecuTorch's program: kernel list, memory plan, weights.", x: "from executorch.exir import to_edge\nprint(to_edge(E()).to_executorch().buffer[4:8])" }
+  - { s: Tf, name: .tflite, g: 7, c: fi, u: /15_vendor_runtimes, d: "The file of LiteRT. A flat buffer that can be read without unpacking." }
+  - { s: Ai, name: .aimodel, g: 7, c: fi, u: /15_vendor_runtimes, y: 2026, d: "Apple's new format for Core AI." }
+  - { s: St, name: safetensors, g: 7, c: fi, u: /16_llms, d: "Weights only, with a small header. No graph, no code." }
+  - { s: Gg, name: GGUF, g: 7, c: fi, u: /16_llms, d: "Weights, settings and tokenizer in one file, for llama.cpp." }
+  - { s: Or, name: ONNX Runtime, g: 8, c: rt, u: /12_onnx, d: "Runs ONNX files, with a plug-in for each kind of device.", x: "import onnxruntime as ort\ntorch.onnx.export(m, (x,), verbose=False).save('d.onnx')\nprint(ort.InferenceSession('d.onnx').run(None, {'x': x.numpy()})[0].shape)" }
+  - { s: Tr, name: TensorRT, g: 8, c: rt, u: /13_tensorrt, d: "Times many kernels on your NVIDIA card and keeps the fastest." }
+  - { s: Tt, name: Torch-TensorRT, g: 8, c: rt, u: /13_tensorrt, d: "TensorRT inside PyTorch, with PyTorch for the rest." }
+  - { s: Ov, name: OpenVINO, g: 8, c: rt, u: /15_vendor_runtimes, d: "Intel's runtime for processors, graphics and NPUs." }
+  - { s: Ao, name: AOTInductor, g: 8, c: api, u: /02_capture, d: "Compiles an exported program to a shared library that C++ can load without Python.", norun: true, x: "path = torch._inductor.aoti_compile_and_package(E(), package_path='digits.pt2')\nfast = torch._inductor.aoti_load_package(path)" }
+  - { s: Et, name: ExecuTorch, g: 9, c: rt, u: /14_executorch, d: "PyTorch's runtime for phones and microcontrollers." }
+  - { s: Ci, name: Core AI, g: 9, c: rt, u: /15_vendor_runtimes, y: 2026, d: "Apple's framework for neural nets from the 27 systems on." }
+  - { s: Cm, name: Core ML, g: 9, c: rt, u: /15_vendor_runtimes, y: 2017, d: "Apple's older framework. For systems before 27 and for classic models." }
+  - { s: Lt, name: LiteRT, g: 9, c: rt, u: /15_vendor_runtimes, d: "The successor of TensorFlow Lite. The usual choice on Android." }
+  - { s: Qn, name: Qualcomm AI Engine, g: 9, c: rt, u: /14_executorch, d: "The way to the NPU in Snapdragon chips." }
+  - { s: Eu, name: Ethos-U, g: 9, c: rt, u: /14_executorch, d: "Arm's NPU for microcontrollers. int8, through TOSA." }
+  - { s: Kv, name: KV cache, g: 10, c: ir, u: /16_llms, d: "State of a language model. In a graph a buffer of fixed length." }
+  - { s: Pd, name: Prefill and decode, g: 10, c: ir, u: /16_llms, d: "Two shapes of the same model, often two methods in one file." }
+  - { s: Lc, name: llama.cpp, g: 10, c: rt, u: /16_llms, d: "Knows the architectures itself and reads GGUF." }
+  - { s: Vl, name: vLLM, g: 10, c: rt, u: /16_llms, d: "A server for language models. Reads weights, brings its own code." }
+  - { s: Ge, name: ORT GenAI, g: 10, c: rt, u: /16_llms, d: "The generation loop around ONNX Runtime." }
+  - { s: Sn, name: Signal to noise, g: 11, c: ck, u: /17_parity, d: "How large the error is compared with the signal, in decibels.", x: "a = m(x); b = a + 0.01 * torch.randn_like(a)\nprint(round(float(10 * torch.log10(a.pow(2).sum() / (a - b).pow(2).sum()))), 'dB')" }
+  - { s: Fj, name: First jump, g: 11, c: ck, u: /17_parity, d: "Compare layer by layer. The first one that differs is the culprit." }
+  - { s: Go, name: Golden set, g: 11, c: ck, u: /17_parity, d: "A folder of raw inputs and expected outputs that every version has to pass." }
+  - { s: Ha, name: Hash, g: 11, c: ck, u: /18_shipping, d: "A fingerprint of the file. It shows whether it is still the same one.", x: "import hashlib\nprint(hashlib.sha256(b'model').hexdigest()[:16])" }
+  - { s: Mf, name: Manifest, g: 11, c: ck, u: /18_shipping, d: "The label on the box: what, how, with what, and which tests it passed." }
