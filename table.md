@@ -1,6 +1,6 @@
 ---
 title: The Periodic Table of Export
-dek: Sixty-seven things that you meet between a PyTorch model and a chip. Columns follow the way down, colours say what kind of thing it is.
+dek: Sixty-eight things that you meet between a PyTorch model and a chip. Columns follow the way down, colours say what kind of thing it is.
 wide: true
 bodyclass: no-terms
 ten: |

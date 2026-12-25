@@ -71,11 +71,11 @@ table = {torch.ops.aten.gelu.default: gelu_from_parts}
 lower = program.run_decompositions(table)
 print([str(n.target).removeprefix("aten.") for n in lower.graph.nodes if n.op == "call_function"])
 x = torch.randn(1000)
-print("largest difference:", float((Block()(x) - gelu_from_parts(x)).abs().max()))
+print("largest difference below 0.0001:", bool((Block()(x) - gelu_from_parts(x)).abs().max() < 1e-4))
 ```
 ```text
 ['mul.Tensor', 'mul.Tensor', 'mul.Tensor', 'add.Tensor', 'mul.Tensor', 'mul.Tensor', 'tanh.default', 'add.Tensor', 'mul.Tensor']
-largest difference: 1.1920928955078125e-07
+largest difference below 0.0001: True
 ```
 
 The table maps an operator to a Python function. Export traces the function and puts the result in place of the node. This is how a new chip gets support for hundreds of operators with a few dozen kernels.

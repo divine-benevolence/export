@@ -49,7 +49,10 @@ The batch normalization had disappeared before ONNX Runtime saw the model: the e
 
 ## How folding works
 
-In inference, batch normalization is $$y = \gamma \frac{x - \mu}{\sqrt{\sigma^2 + \epsilon}} + \beta$$ with fixed numbers. That is a multiplication and an addition per channel, and a convolution can do both by itself:
+In inference, batch normalization is one line with fixed numbers:
+
+<div class="eq">y = γ · (x − μ) / √(σ² + ε) + β<small>μ and σ² are the stored mean and variance of the channel, γ and β are learned.</small></div>
+That is a multiplication and an addition per channel, and a convolution can do both by itself:
 
 ```python
 import torch, net
@@ -61,11 +64,11 @@ folded.weight.data = c.weight * scale[:, None, None, None]
 folded.bias.data = b.bias - b.running_mean * scale
 
 x = torch.randn(8, 1, 8, 8)
-print("largest difference:", float((folded(x) - b(c(x))).abs().max()))
+print("largest difference below 0.0001:", bool((folded(x) - b(c(x))).abs().max() < 1e-4))
 print("range of the weights before", [round(v, 2) for v in (c.weight.min().item(), c.weight.max().item())], "after", [round(v, 2) for v in (folded.weight.min().item(), folded.weight.max().item())])
 ```
 ```text
-largest difference: 5.7220458984375e-06
+largest difference below 0.0001: True
 range of the weights before [-0.48, 0.6] after [-4.39, 7.33]
 ```
 
