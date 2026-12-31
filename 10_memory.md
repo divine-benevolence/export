@@ -59,6 +59,8 @@ Finding the best arrangement is hard in general, so compilers use a simple rule:
 
 <div class="lab" data-lab="tetris"></div>
 
+<details class="walk" id="walk-memplan" data-walk="net/memplan"><summary>Memory planning: tensors take turns in one arena</summary></details>
+
 ## The order of the numbers
 
 The same picture can be stored colour by colour or dot by dot.
@@ -88,6 +90,8 @@ channels last  0.40 ms
 
 Which one wins depends on the kernel and the chip. PyTorch and ONNX use channels first. TensorFlow Lite, XNNPACK and most NPUs use channels last. A runtime that has to switch inserts **transposes**, and if they appear in the middle of a net, they cost time without computing anything. When a profile is full of `Transpose`, the layout was chosen badly or one operator in the middle does not support it.
 
+<details class="walk" id="walk-layout" data-walk="net/layout"><summary>Layout transforms: put together what is used together</summary></details>
+
 ## When it does not fit
 
 1. **Look for the peak.** Which two or three tensors are alive at that moment? Usually it is an early layer with a high resolution.
@@ -95,3 +99,5 @@ Which one wins depends on the kernel and the chip. PyTorch and ONNX use channels
 3. **Compute the first layers in tiles.** Each patch of the image goes through several layers before the next one begins.
 4. **Shorten the skips** or shrink their channels.
 5. **Quantize the activations.** One byte instead of four, everywhere.
+
+<details class="walk" id="walk-patchinf" data-walk="net/patchinf"><summary>Patch-based inference: run the first layers piece by piece</summary></details>

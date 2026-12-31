@@ -81,6 +81,8 @@ These Python bindings are for testing. On a phone, a few lines of C++, Kotlin or
 
 <div class="lab" data-lab="partlab"></div>
 
+<details class="walk" id="walk-partition" data-walk="net/partition"><summary>Graph partitioning: which processor runs which layer</summary></details>
+
 ## The surprise
 
 On the server that built this guide, the version with XNNPACK took 90 microseconds per digit and the plain one 51. XNNPACK is an excellent library, and the net is far too small for it: each call prepares threads and buffers, and there are two calls. With a MobileNet the plain kernels, which are written to be readable, lose by a factor of ten or more. The lesson stays the same. A delegate has a **fixed price per border** and a **gain per multiplication**.

@@ -92,3 +92,5 @@ For a matrix product, the simple loop is a poor starting point. The numbers have
 - **Compilers combine them.** XLA, IREE, TensorRT and `torch.compile` generate the glue and call a library for the heavy parts.
 
 This is why the same model can be fast in one runtime and slow in another on the same chip. The graph is the same. The kernels that catch it are not.
+
+<details class="walk" id="walk-fusion" data-walk="net/fusion"><summary>Operator fusion: one loop instead of three</summary></details>

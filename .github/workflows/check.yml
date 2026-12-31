@@ -22,5 +22,6 @@ jobs:
         with:
           node-version: 22
       - run: pip install pyyaml
+      - run: node tools/test_walks.js
       - run: bundle exec jekyll build
       - run: python3 tools/check_site.py

@@ -87,6 +87,8 @@ Eighteen nodes became eight. `QLinearConv`, `QLinearAveragePool` and `QGemm` wor
 
 <div class="lab" data-lab="qdqlab"></div>
 
+<details class="walk" id="walk-intconv" data-walk="calib/intconv"><summary>PTQ end to end: one convolution executed with integers only</summary></details>
+
 ## Why it was slower
 
 | Route | Time per digit | File |

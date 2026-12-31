@@ -62,6 +62,8 @@ one by one equals all at once: True
 
 The signature shows it: the graph returns the new cache as `BUFFER_MUTATION`, next to the answer. The runtime writes it back. That is all the state there is, and the last line shows that it works.
 
+<details class="walk" id="walk-kvcache" data-walk="lm/kvcache"><summary>KV cache: do not compute the past again</summary></details>
+
 ## Two shapes
 
 <figure class="plate" data-fig="twoshapes"><figcaption><b>Prefill and decode.</b> The same weights and the same cache, called with very different shapes.</figcaption></figure>

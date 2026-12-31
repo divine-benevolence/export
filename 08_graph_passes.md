@@ -74,6 +74,10 @@ range of the weights before [-0.48, 0.6] after [-4.39, 7.33]
 
 The second line is a warning to anyone who quantizes. Folding is exact, but it changes the range of the weights, and it differs from channel to channel. Fold first, then choose the scales, and choose them **per channel**.
 
+<details class="walk" id="walk-constfold" data-walk="net/constfold"><summary>Constant folding, common subexpressions and dead code</summary></details>
+
+<details class="walk" id="walk-bnfold" data-walk="net/bnfold"><summary>BatchNorm folding: the normalisation disappears into the weights</summary></details>
+
 ## A pass of your own
 
 Suppose a chip has a fused kernel for `relu(x) * number`. This pass finds the pair and replaces it.

@@ -39,6 +39,9 @@
   <link rel="stylesheet" href="{{ s | relative_url }}">
   {%- endfor %}
   {% include seo.html %}
+  {%- if content contains 'data-walk=' %}
+  <link rel="stylesheet" href="{{ '/assets/css/walk.css' | relative_url }}">
+  {%- endif %}
 </head>
 <body class="{% if home %}is-home{% elsif page.wide %}is-wide{% else %}is-chapter{% endif %}{% if page.bodyclass %} {{ page.bodyclass }}{% endif %}">
   <a class="skip" href="#main">Skip to content</a>
@@ -147,5 +150,8 @@
   {%- for s in page.scripts %}
   <script src="{{ s | relative_url }}" defer></script>
   {%- endfor %}
+  {%- if content contains 'data-walk=' %}
+  <script src="{{ '/assets/js/walk.js' | relative_url }}" defer></script>
+  {%- endif %}
 </body>
 </html>
